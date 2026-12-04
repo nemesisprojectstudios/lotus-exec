@@ -1,2 +1,2 @@
-# lotus-nano
-Powershell one-liner access point to Lotus-nano
+# lotus-exec
+Powershell one-liner access point to Lotus and Lotus-nano
