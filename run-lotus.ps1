@@ -51,7 +51,13 @@ try {
 
     # Start-Process returns immediately for the GUI app; & would work too, but
     # this way the one-liner finishes cleanly even while Lotus keeps running.
-    Start-Process -FilePath $tempPath -ArgumentList $args
+    # ArgumentList rejects a null/empty collection (always the case for
+    # `iwr ... | iex`, where $args is null) - so only pass it when present.
+    if ($null -ne $args -and $args.Count -gt 0) {
+        Start-Process -FilePath $tempPath -ArgumentList $args
+    } else {
+        Start-Process -FilePath $tempPath
+    }
 } catch {
     Write-Error "Failed to download or run Lotus: $_"
     exit 1
